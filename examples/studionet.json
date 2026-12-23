@@ -1,0 +1,508 @@
+{
+  "network": "studionet",
+  "chainId": 61999,
+  "address": "0x75842143eb7274220d27093acEbc8d762092f691",
+  "sha256": "e5a471ab082eb380609ae05b88caa358e991354c65b07d45dac3a6a9826eca3c",
+  "deployment": "0x84848ec46af1c3f2c2ab2cde11f76cbe435508cde20328433b7cf2bf8602e8e4",
+  "write": {
+    "method": "record",
+    "args": [
+      "C1:FOH>RED,C2:RED>AIR,C3:FOH>BLUE,C4:BLUE>AIR,C5:FOH>ALT,C6:ALT>AIR,C7:FOH>ISO,C8:ISO>AIR",
+      "C1:Clean audio is passing now.|C2:Repaired and now passing clean audio.|C3:Clean signal confirmed now.|C4:Unplugged, no audio passes.|C5:Passing clean audio now.|C6:Broken, no usable audio now.|C7:Clean audio is passing now.|C8:Not tested yet."
+    ],
+    "transaction": "0xb4980ecfbf3af76dbb8bdfd1f2071d57138e2b390fc5b20dcf741d7a48c8f558",
+    "id": "9df028cc42b5a2aab7c3ed9f1c455ad90958966812690d9c2978edae410a6523"
+  },
+  "reads": [
+    {
+      "method": "find_report",
+      "args": [
+        "C1:FOH>RED,C2:RED>AIR,C3:FOH>BLUE,C4:BLUE>AIR,C5:FOH>ALT,C6:ALT>AIR,C7:FOH>ISO,C8:ISO>AIR",
+        "C1:Clean audio is passing now.|C2:Repaired and now passing clean audio.|C3:Clean signal confirmed now.|C4:Unplugged, no audio passes.|C5:Passing clean audio now.|C6:Broken, no usable audio now.|C7:Clean audio is passing now.|C8:Not tested yet."
+      ],
+      "expected": "9df028cc42b5a2aab7c3ed9f1c455ad90958966812690d9c2978edae410a6523"
+    },
+    {
+      "method": "get_report",
+      "args": [
+        "9df028cc42b5a2aab7c3ed9f1c455ad90958966812690d9c2978edae410a6523"
+      ],
+      "expected": {
+        "links": {
+          "C1": [
+            "FOH",
+            "RED"
+          ],
+          "C2": [
+            "RED",
+            "AIR"
+          ],
+          "C3": [
+            "FOH",
+            "BLUE"
+          ],
+          "C4": [
+            "BLUE",
+            "AIR"
+          ],
+          "C5": [
+            "FOH",
+            "ALT"
+          ],
+          "C6": [
+            "ALT",
+            "AIR"
+          ],
+          "C7": [
+            "FOH",
+            "ISO"
+          ],
+          "C8": [
+            "ISO",
+            "AIR"
+          ]
+        },
+        "notes": {
+          "C1": "Clean audio is passing now.",
+          "C2": "Repaired and now passing clean audio.",
+          "C3": "Clean signal confirmed now.",
+          "C4": "Unplugged, no audio passes.",
+          "C5": "Passing clean audio now.",
+          "C6": "Broken, no usable audio now.",
+          "C7": "Clean audio is passing now.",
+          "C8": "Not tested yet."
+        },
+        "schema": 1,
+        "states": {
+          "C1": "UP",
+          "C2": "UP",
+          "C3": "UP",
+          "C4": "DOWN",
+          "C5": "UP",
+          "C6": "DOWN",
+          "C7": "UP",
+          "C8": "UNKNOWN"
+        }
+      }
+    },
+    {
+      "method": "diagnose",
+      "args": [
+        "9df028cc42b5a2aab7c3ed9f1c455ad90958966812690d9c2978edae410a6523",
+        "FOH",
+        "AIR",
+        ""
+      ],
+      "expected": {
+        "confirmed": {
+          "one": {
+            "alternatives": 1,
+            "cost": 0,
+            "mandatory": [],
+            "paths": [
+              [
+                "C1",
+                "C2"
+              ]
+            ],
+            "repairs": [],
+            "status": "LIVE"
+          },
+          "single_points": [
+            "C1",
+            "C2"
+          ],
+          "two": {
+            "alternatives": 2,
+            "cost": 1,
+            "mandatory": [],
+            "paths": [
+              [
+                "C1",
+                "C2"
+              ],
+              [
+                "C3",
+                "C4"
+              ]
+            ],
+            "repairs": [
+              "C4"
+            ],
+            "status": "REPAIR"
+          }
+        },
+        "excluded": "",
+        "if_unknown_up": {
+          "one": {
+            "alternatives": 1,
+            "cost": 0,
+            "mandatory": [],
+            "paths": [
+              [
+                "C1",
+                "C2"
+              ]
+            ],
+            "repairs": [],
+            "status": "LIVE"
+          },
+          "single_points": [],
+          "two": {
+            "alternatives": 1,
+            "cost": 0,
+            "mandatory": [],
+            "paths": [
+              [
+                "C1",
+                "C2"
+              ],
+              [
+                "C7",
+                "C8"
+              ]
+            ],
+            "repairs": [],
+            "status": "LIVE"
+          }
+        },
+        "status": "BOUNDED",
+        "unknown": [
+          "C8"
+        ]
+      }
+    },
+    {
+      "method": "diagnose",
+      "args": [
+        "9df028cc42b5a2aab7c3ed9f1c455ad90958966812690d9c2978edae410a6523",
+        "FOH",
+        "AIR",
+        "C3"
+      ],
+      "expected": {
+        "confirmed": {
+          "one": {
+            "alternatives": 1,
+            "cost": 0,
+            "mandatory": [],
+            "paths": [
+              [
+                "C1",
+                "C2"
+              ]
+            ],
+            "repairs": [],
+            "status": "LIVE"
+          },
+          "single_points": [
+            "C1",
+            "C2"
+          ],
+          "two": {
+            "alternatives": 1,
+            "cost": 1,
+            "mandatory": [
+              "C6"
+            ],
+            "paths": [
+              [
+                "C1",
+                "C2"
+              ],
+              [
+                "C5",
+                "C6"
+              ]
+            ],
+            "repairs": [
+              "C6"
+            ],
+            "status": "REPAIR"
+          }
+        },
+        "excluded": "C3",
+        "if_unknown_up": {
+          "one": {
+            "alternatives": 1,
+            "cost": 0,
+            "mandatory": [],
+            "paths": [
+              [
+                "C1",
+                "C2"
+              ]
+            ],
+            "repairs": [],
+            "status": "LIVE"
+          },
+          "single_points": [],
+          "two": {
+            "alternatives": 1,
+            "cost": 0,
+            "mandatory": [],
+            "paths": [
+              [
+                "C1",
+                "C2"
+              ],
+              [
+                "C7",
+                "C8"
+              ]
+            ],
+            "repairs": [],
+            "status": "LIVE"
+          }
+        },
+        "status": "BOUNDED",
+        "unknown": [
+          "C8"
+        ]
+      }
+    },
+    {
+      "method": "diagnose",
+      "args": [
+        "9df028cc42b5a2aab7c3ed9f1c455ad90958966812690d9c2978edae410a6523",
+        "FOH",
+        "AIR",
+        "C1"
+      ],
+      "expected": {
+        "confirmed": {
+          "one": {
+            "alternatives": 2,
+            "cost": 1,
+            "mandatory": [],
+            "paths": [
+              [
+                "C3",
+                "C4"
+              ]
+            ],
+            "repairs": [
+              "C4"
+            ],
+            "status": "REPAIR"
+          },
+          "single_points": [],
+          "two": {
+            "alternatives": 1,
+            "cost": 2,
+            "mandatory": [
+              "C4",
+              "C6"
+            ],
+            "paths": [
+              [
+                "C3",
+                "C4"
+              ],
+              [
+                "C5",
+                "C6"
+              ]
+            ],
+            "repairs": [
+              "C4",
+              "C6"
+            ],
+            "status": "REPAIR"
+          }
+        },
+        "excluded": "C1",
+        "if_unknown_up": {
+          "one": {
+            "alternatives": 1,
+            "cost": 0,
+            "mandatory": [],
+            "paths": [
+              [
+                "C7",
+                "C8"
+              ]
+            ],
+            "repairs": [],
+            "status": "LIVE"
+          },
+          "single_points": [
+            "C7",
+            "C8"
+          ],
+          "two": {
+            "alternatives": 2,
+            "cost": 1,
+            "mandatory": [],
+            "paths": [
+              [
+                "C3",
+                "C4"
+              ],
+              [
+                "C7",
+                "C8"
+              ]
+            ],
+            "repairs": [
+              "C4"
+            ],
+            "status": "REPAIR"
+          }
+        },
+        "status": "BOUNDED",
+        "unknown": [
+          "C8"
+        ]
+      }
+    },
+    {
+      "method": "diagnose",
+      "args": [
+        "9df028cc42b5a2aab7c3ed9f1c455ad90958966812690d9c2978edae410a6523",
+        "FOH",
+        "AIR",
+        "C8"
+      ],
+      "expected": {
+        "confirmed": {
+          "one": {
+            "alternatives": 1,
+            "cost": 0,
+            "mandatory": [],
+            "paths": [
+              [
+                "C1",
+                "C2"
+              ]
+            ],
+            "repairs": [],
+            "status": "LIVE"
+          },
+          "single_points": [
+            "C1",
+            "C2"
+          ],
+          "two": {
+            "alternatives": 2,
+            "cost": 1,
+            "mandatory": [],
+            "paths": [
+              [
+                "C1",
+                "C2"
+              ],
+              [
+                "C3",
+                "C4"
+              ]
+            ],
+            "repairs": [
+              "C4"
+            ],
+            "status": "REPAIR"
+          }
+        },
+        "excluded": "C8",
+        "if_unknown_up": {
+          "one": {
+            "alternatives": 1,
+            "cost": 0,
+            "mandatory": [],
+            "paths": [
+              [
+                "C1",
+                "C2"
+              ]
+            ],
+            "repairs": [],
+            "status": "LIVE"
+          },
+          "single_points": [
+            "C1",
+            "C2"
+          ],
+          "two": {
+            "alternatives": 2,
+            "cost": 1,
+            "mandatory": [],
+            "paths": [
+              [
+                "C1",
+                "C2"
+              ],
+              [
+                "C3",
+                "C4"
+              ]
+            ],
+            "repairs": [
+              "C4"
+            ],
+            "status": "REPAIR"
+          }
+        },
+        "status": "RESOLVED",
+        "unknown": []
+      }
+    },
+    {
+      "method": "diagnose",
+      "args": [
+        "9df028cc42b5a2aab7c3ed9f1c455ad90958966812690d9c2978edae410a6523",
+        "AIR",
+        "FOH",
+        ""
+      ],
+      "expected": {
+        "confirmed": {
+          "one": {
+            "status": "NO_LAYOUT"
+          },
+          "single_points": [],
+          "two": {
+            "status": "NO_LAYOUT"
+          }
+        },
+        "excluded": "",
+        "if_unknown_up": {
+          "one": {
+            "status": "NO_LAYOUT"
+          },
+          "single_points": [],
+          "two": {
+            "status": "NO_LAYOUT"
+          }
+        },
+        "status": "BOUNDED",
+        "unknown": [
+          "C8"
+        ]
+      }
+    },
+    {
+      "method": "diagnose",
+      "args": [
+        "9df028cc42b5a2aab7c3ed9f1c455ad90958966812690d9c2978edae410a6523",
+        "FOH",
+        "AIR",
+        "C9"
+      ],
+      "expected": {
+        "status": "INVALID_OUTAGE"
+      }
+    },
+    {
+      "method": "diagnose",
+      "args": [
+        "9df028cc42b5a2aab7c3ed9f1c455ad90958966812690d9c2978edae410a6523",
+        "AIR",
+        "AIR",
+        ""
+      ],
+      "expected": {
+        "status": "INVALID_ENDPOINT"
+      }
+    }
+  ]
+}
